@@ -147,7 +147,7 @@ Generate an Apify Actor run input JSON for spiky_closet/linkedin-ad-library-scra
 | `ad-with-details` (EU DSA + media) | `$0.0008` | `$0.00065` | `$0.0005` | `$0.0004` | `$0.40/1K` on GOLD+ (`$0.80/1K` FREE) |
 | `only-total` (count query) | `$0.0001` | `$0.0001` | `$0.0001` | `$0.0001` | 1 request per query |
 
-Filtered-out ads (`adFormats`, `includeEmployerBrand: false`) and `not_found_or_failed` IDs cost **`$0`**.
+Filtered-out ads (`adFormats`, `includeEmployerBrand: false`) and `not_found_or_failed` IDs cost **`$0`**. Every free Apify account includes **`$5/mo` in free platform credit** (covering up to ~12,500 `ad-card` results or ~6,200 full EU DSA `ad-with-details` records per month).
 
 ## Environment Variables
 
