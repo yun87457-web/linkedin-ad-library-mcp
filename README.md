@@ -3,6 +3,8 @@
 ![LinkedIn Ad Library Scraper comparison chart — AdPulse Labs vs silva95gustavo, memo23, alexmorain, ivanvs, scrapesage, and unseenuser](./assets/linkedin-ad-library-v1-comparison.png)
 
 [![yun87457-web/linkedin-ad-library-mcp MCP server](https://glama.ai/mcp/servers/yun87457-web/linkedin-ad-library-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yun87457-web/linkedin-ad-library-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yun87457-web-linkedin-ad-library-mcp-efa23002/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yun87457-web-linkedin-ad-library-mcp-efa23002)
+
 
 Most LinkedIn Ad Library scrapers spin up headless Chromium at 2,048 MB RAM and bill $2 to $14 per 1,000 ads. The #1 Store actor (`silva95gustavo`) sits at **85.38% success** with **11.44% timeouts** (Store API snapshot, Dec 27, 2026). This zero-dependency stdio MCP wrapper (`1.0.0`) connects to our cookie-free Go HTTP engine (**23 MB RSS**, **256 MB** RAM, no login, built-in residential proxies included) for B2B competitor ads, EU DSA impressions, country reach, payer metadata, targeting matrices, MP4 video renditions, carousels, documents, Employer Brand ads, and direct `lnkd.in` shortlink unwrapping.
 
