@@ -10,7 +10,8 @@ Most LinkedIn Ad Library scrapers spin up headless Chromium at 2,048 MB RAM and 
 
 | Workload | Measured Result | Notes |
 | :--- | :--- | :--- |
-| Steady Runtime Memory | **`23 MB RSS`** | Fits default `256 MB` container (`1×` start fee `$0.0005`) |
+| Steady Runtime Memory | **`23 MB RSS` local / `8.2–13.6 MB` cloud peak** | Fits default `256 MB` container (`1×` start fee `$0.0005`) |
+| Live Cloud Benchmark (`15/15`) | **`100%` (`1.57–5.24s`, median `2.88s`)** | Apify Cloud `85` Vercel ads in `5.24s`; `lnkd.in` `5/5` direct (`$0` proxy) |
 | Standard Search Run | **`48 ads` in `10.1s`** | `73 KB` total wire payload |
 | EU DSA Detail Enrichment | **`12` EU DSA details in `7.9s`** | Impressions, country %, payer & targeting |
 | Multi-Format Brand Pull (Vercel) | **`85` Vercel ads across `8` formats in `6.1s`** | Includes Employer Brand pagination tail |
