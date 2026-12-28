@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax check
+        run: node --check bin/mcp.mjs
+      - name: MCP initialize, ping, and tools/list smoke test
+        run: |
+          OUT=$(printf '%s\n%s\n%s\n%s\n' \
+            '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":1,"method":"ping"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | APIFY_TOKEN="apify_api_placeholder_token_1234567890abcdef" node bin/mcp.mjs)
+          echo "$OUT" | node -e '
+            const fs = require("fs");
+            const lines = fs.readFileSync(0, "utf8").trim().split("\n").map(JSON.parse);
+            if (lines.length !== 3) throw new Error("expected 3 responses, got " + lines.length);
+            if (lines[0].result.protocolVersion !== "2025-06-18") throw new Error("bad protocolVersion");
+            if (lines[0].result.serverInfo.name !== "linkedin-ad-library-mcp") throw new Error("bad serverInfo");
+            if (Object.keys(lines[1].result).length !== 0) throw new Error("bad ping");
+            const names = lines[2].result.tools.map(t => t.name);
+            if (names.join(",") !== "search_linkedin_ads,get_linkedin_ad_detail,count_linkedin_ads") throw new Error("bad tools: " + names);
+            console.log("MCP_SMOKE_PASS");
+          '
