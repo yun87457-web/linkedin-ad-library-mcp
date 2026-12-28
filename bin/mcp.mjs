@@ -94,8 +94,8 @@ const TOOLS = [
       type: "object",
       properties: {
         ads: {
-          type: "array",
-          description: "Matched LinkedIn ad records (cards when includeDetails=false, enriched EU DSA/media records when true).",
+          type: ["array", "null"],
+          description: "Matched LinkedIn ad records (cards when includeDetails=false, enriched EU DSA/media records when true, or null when no ads matched).",
           items: {
             type: "object",
             properties: {
@@ -109,7 +109,7 @@ const TOOLS = [
             },
           },
         },
-        statuses: { type: "array", items: { type: "object" }, description: "Per-query status records." },
+        statuses: { type: ["array", "null"], items: { type: "object" }, description: "Per-query status records (null when empty)." },
         summary: SUMMARY_SCHEMA,
       },
     },
@@ -133,8 +133,8 @@ const TOOLS = [
       type: "object",
       properties: {
         ads: {
-          type: "array",
-          description: "Array containing the fetched ad detail record (empty or not-found entry if unavailable).",
+          type: ["array", "null"],
+          description: "Array containing the fetched ad detail record (empty or null if unavailable).",
           items: {
             type: "object",
             properties: {
@@ -148,7 +148,7 @@ const TOOLS = [
             },
           },
         },
-        statuses: { type: "array", items: { type: "object" } },
+        statuses: { type: ["array", "null"], items: { type: "object" } },
         summary: SUMMARY_SCHEMA,
       },
     },
@@ -180,7 +180,7 @@ const TOOLS = [
     outputSchema: {
       type: "object",
       properties: {
-        totals: { type: "array", items: { type: "object" }, description: "Per-query total ad counts." },
+        totals: { type: ["array", "null"], items: { type: "object" }, description: "Per-query total ad counts (null when empty or no filter matches)." },
         summary: SUMMARY_SCHEMA,
       },
     },
