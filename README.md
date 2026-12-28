@@ -11,6 +11,7 @@ Most LinkedIn Ad Library scrapers spin up headless Chromium at 2,048 MB RAM and 
 | Workload | Measured Result | Notes |
 | :--- | :--- | :--- |
 | Steady Runtime Memory | **`23 MB RSS` local / `8.2–13.6 MB` cloud peak** | Fits default `256 MB` container (`1×` start fee `$0.0005`) |
+| Live 1:1 HubSpot DE (`5` details) | **`44` fields in `8.88s`, `10.62 MB`, `$0.00018` compute** | vs `silva95gustavo`: `17` fields, `18.92s`, `580.89 MB`, `$0.0161` compute; `memo23`: `0` items on Free w/o own proxy |
 | Live Cloud Benchmark (`15/15`) | **`100%` (`1.57–5.24s`, median `2.88s`)** | Apify Cloud `85` Vercel ads in `5.24s`; `lnkd.in` `5/5` direct (`$0` proxy) |
 | Standard Search Run | **`48 ads` in `10.1s`** | `73 KB` total wire payload |
 | EU DSA Detail Enrichment | **`12` EU DSA details in `7.9s`** | Impressions, country %, payer & targeting |
@@ -108,8 +109,8 @@ print(len(items))
 | Event | FREE | BRONZE | SILVER | GOLD (`PLATINUM` / `DIAMOND`) | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | `apify-actor-start` (`1×` at `256 MB`) | `$0.0005` | `$0.0005` | `$0.0005` | `$0.0005` | Residential proxies included |
-| `ad-card` (list scan) | `$0.0008` | `$0.0007` | `$0.0005` | `$0.0004` | `$0.40/1K` on GOLD+ |
-| `ad-with-details` (EU DSA + media) | `$0.0015` | `$0.0012` | `$0.0009` | `$0.0006` | `$0.60/1K` on GOLD+ |
+| `ad-card` (list scan) | `$0.0004` | `$0.00035` | `$0.00025` | `$0.0002` | `$0.20/1K` on GOLD+ (`$0.40/1K` FREE) |
+| `ad-with-details` (EU DSA + media) | `$0.0008` | `$0.00065` | `$0.0005` | `$0.0004` | `$0.40/1K` on GOLD+ (`$0.80/1K` FREE) |
 | `only-total` (count query) | `$0.0001` | `$0.0001` | `$0.0001` | `$0.0001` | 1 request per query |
 
 Filtered-out ads (`adFormats`, `includeEmployerBrand: false`) and `not_found_or_failed` IDs cost **`$0`**.

@@ -10,19 +10,19 @@ LinkedIn already serves public ad cards and EU DSA transparency pages over plain
 
 ## Why Older Scrapers Keep Getting Worse
 
-Even when silva95gustavo finishes, you get 3 input fields, no Standby API or MCP support, and $4.00 per 1,000 full records on the free tier ($2.00 list). Every competitor carries steep RAM bills or rising floors.
+Even when silva95gustavo finishes a HubSpot Germany run, you get 17 fields in 18.9 seconds at 581 MB RAM ($0.0161 compute), no Standby API or MCP support, and $4.00 per 1,000 full records on the free tier ($2.00 list, $1.00 Gold).
 
-memo23 charges $1.50 per 1,000 today with no Standby mode, yet its start fee jumps 10x to $0.005 on December 28, 2026. ivanvs bills $3.00 plus a $0.005 start fee across 2 inputs with 3.56 stars on 1,024 MB. alexmorain sits at 95.41% success and jumps to $3.00 per 1,000 on the free tier on January 3, 2027 ($1.50 list).
+memo23 charges $1.50 per 1,000 Free ($0.60 Gold), returns 0 items on Free Apify plans unless you bring your own proxy, and raises its start fee 10x to $0.005 on December 28, 2026. ivanvs bills $3.00 plus a $0.005 start fee across 2 inputs with 3.56 stars on 1,024 MB. alexmorain sits at 95.41% success and jumps to $3.00 per 1,000 Free on January 3, 2027 ($1.50 Gold).
 
 unseenuser locks a $7.00 per 1,000 flat rate behind paid plans, while scrapesage charges $14.00 at 1,024 MB.
 
 ## What Happens When You Delete Chromium
 
-Removing Chromium dropped memory from gigabytes into low teens. My AdPulse Labs scraper peaked between 8.2 MB and 13.6 MB on Apify Cloud inside a 256 MB container with residential proxies included, well below the 23 MB local RSS baseline shown in the chart.
+Removing Chromium dropped memory from gigabytes into low teens. On the same HubSpot Germany test, my AdPulse Labs scraper returned 44 structured fields in 8.9 seconds at 10.6 MB peak RAM ($0.00018 compute) inside a 256 MB container with residential proxies included, even on Free Apify plans.
 
-The chart displays monthly Apify Store averages that populate a month after launch. Across our first 15 live cloud runs it went 15 out of 15 in 1.57 to 5.24 seconds with a median of 2.88 seconds, pulling 85 Vercel ads across 8 formats in 5.24 seconds end to end.
+Across our first 15 live cloud runs it went 15 out of 15 in 1.57 to 5.24 seconds with a median of 2.88 seconds, pulling 85 Vercel ads across 8 formats in 5.24 seconds end to end. The chart marks this as pre 30 day store history while monthly averages accumulate.
 
-Runs start at $0.0005, count queries cost $0.0001, and full EU DSA records match the floor at $1.50 per 1,000 on Free or drop to $0.60 on Gold. Ad cards cost $0.80 on Free or $0.40 on Gold, while filtered ads and missing IDs cost $0.
+Runs start at $0.0005, count queries cost $0.0001, and full EU DSA records beat every tier at $0.80 per 1,000 on Free or $0.40 on Gold. Ad cards cost $0.40 on Free or $0.20 on Gold, while filtered ads and missing IDs cost $0.
 
 ## Traps That Break Casual Scrapers
 
