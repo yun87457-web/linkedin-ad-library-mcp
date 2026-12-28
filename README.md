@@ -104,6 +104,38 @@ print(len(items))
 - **Clay HTTP API:** Point an enrichment column at `POST https://spiky-closet--linkedin-ad-library-scraper.apify.actor/search` with `Authorization: Bearer <YOUR_APIFY_TOKEN>`. Pass `companyIds` (or `companies`), `countries`, and `includeDetails: true` to receive flat CSV-ready EU targeting arrays (`targetingLanguages`, `targetingLocations`, `targetingIncluded`, `targetingExcluded`).
 - **n8n Scheduled Alerts:** Run the Apify Actor node on a schedule with `"mode": "new-only"`, `"monitorStoreName": "li-adlib-state"`, and `"webhookUrl"` pointing to Slack, Discord, Teams, or JSON (`webhookSecret` adds `X-AdPulse-Timestamp` and `X-AdPulse-Signature` HMAC headers). Pair baseline Run #1 with `"dateOption": "last-30-days"` or a higher `maxItems` so capped monitors do not backfill older unseen ads.
 
+### 6. Copy-Paste AI Agent Prompts
+
+Paste any of these straight into Claude Desktop, Cursor, or Windsurf once the MCP server is connected:
+
+**B2B Competitor Ad & EU DSA Teardown**
+
+```text
+Use the linkedin-ad-library MCP tools to audit HubSpot (companyId: "68529") LinkedIn ads running in Germany ("DE").
+
+1. Call count_linkedin_ads with companyIds ["68529"] and countries ["DE"] to report total active ad volume.
+2. Call search_linkedin_ads with companyIds ["68529"], countries ["DE"], adFormats ["SINGLE_IMAGE", "VIDEO", "EMPLOYER_BRAND"], includeDetails true, resolveDestinationUrls true, and maxItems 10.
+3. To recheck any specific Employer Brand ad ID directly, call get_linkedin_ad_detail with its adId and employerBrand true.
+4. Build a concise Markdown table with columns: Ad ID, Format, Payer, Impressions Range, Top Country %, Targeting Included, Hook Headline, CTA, and Unwrapped Landing URL.
+5. Finish with 3 positioning takeaways showing which creative angles and landing pages HubSpot puts the most impressions behind.
+```
+
+**Video, Carousel & Document Creative Audit**
+
+```text
+Use the linkedin-ad-library MCP tools to compare creative formats for Vercel (companies: ["Vercel"]).
+
+1. Call search_linkedin_ads with companies ["Vercel"], adFormats ["VIDEO", "CAROUSEL", "DOCUMENT"], includeDetails true, and maxItems 9.
+2. Group results by format and list: Ad ID, Headline, Preview/Total Document Pages (or Carousel card count), best MP4 video URL (if video), and CTA.
+3. Highlight the top 3 hooks worth testing against our own B2B audience.
+```
+
+**New-Launch Slack Monitor Setup (n8n / Apify Schedule)**
+
+```text
+Generate an Apify Actor run input JSON for spiky_closet/linkedin-ad-library-scraper that checks HubSpot ("68529") and Salesforce ("3185") in DE and FR once a day using mode "new-only", monitorStoreName "li-adlib-state", dateOption "last-30-days", includeDetails true, and maxItems 50 so Run #1 seeds cleanly without backfilling older ads. Include a placeholder webhookUrl and webhookSecret for Slack HMAC alerts.
+```
+
 ## Pricing (4-Tier Pay-Per-Event)
 
 | Event | FREE | BRONZE | SILVER | GOLD (`PLATINUM` / `DIAMOND`) | Notes |
