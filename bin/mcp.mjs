@@ -208,7 +208,7 @@ rl.on("line", async (line) => {
       result: {
         protocolVersion,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "linkedin-ad-library-mcp", version: "1.0.1" },
+        serverInfo: { name: "linkedin-ad-library-mcp", version: "1.0.2" },
       },
     });
     return;

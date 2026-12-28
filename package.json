@@ -1,6 +1,6 @@
 {
   "name": "linkedin-ad-library-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Cookie-free LinkedIn Ad Library scraper, REST API & MCP server (23 MB RSS, 256 MB Go binary). Extract B2B competitor ads across all creative formats with EU DSA impressions, country reach, payer, targeting matrices, MP4 videos, carousels, documents, and direct lnkd.in unwrapping.",
   "type": "module",
   "license": "MIT",
