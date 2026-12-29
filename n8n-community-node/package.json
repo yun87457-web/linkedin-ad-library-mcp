@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-adpulse-linkedin-ads",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n community node for searching LinkedIn Ad Library B2B competitor ads, formats, payers, and EU DSA impression bounds via RapidAPI",
   "keywords": [
     "n8n-community-node-package",
