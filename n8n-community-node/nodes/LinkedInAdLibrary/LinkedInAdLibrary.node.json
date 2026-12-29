@@ -1,0 +1,21 @@
+{
+  "node": "n8n-nodes-adpulse-linkedin-ads.linkedInAdLibrary",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Marketing & Content",
+    "Sales"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://rapidapi.com/HYunLe/api/linkedin-ad-library-scraper-eu-dsa-ads-api"
+      }
+    ],
+    "credentialDocumentation": [
+      {
+        "url": "https://rapidapi.com/HYunLe/api/linkedin-ad-library-scraper-eu-dsa-ads-api"
+      }
+    ]
+  }
+}
