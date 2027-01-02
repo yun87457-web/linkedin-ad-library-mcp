@@ -7,16 +7,16 @@
     "url": "https://github.com/yun87457-web/linkedin-ad-library-mcp",
     "source": "github"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://spiky-closet--linkedin-ad-library-scraper.apify.actor/mcp",
+      "url": "https://linkedin.openagentgateway.shop/adlib/mcp",
       "headers": [
         {
-          "name": "Authorization",
-          "description": "Apify Bearer token (format: Bearer <YOUR_APIFY_TOKEN>)",
-          "isRequired": true,
+          "name": "X-API-Key",
+          "description": "Optional for MCP discovery (initialize/tools/list). Required for tools/call.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
